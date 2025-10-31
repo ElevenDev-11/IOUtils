@@ -15,5 +15,5 @@ public enum StrategyType {
     /**
      * 利用系统漏洞的文件操作策略
      */
-    //LOOPHOLE;
+    LOOPHOLE;
 }

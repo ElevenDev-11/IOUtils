@@ -13,21 +13,20 @@ public class StrategyFactory {
     /**
      * 根据传入的 StrategyType 创建对应的策略对象
      *
-     * @param type 策略类型
+     * @param strategyType 策略类型
      * @return 对应的策略对象
      */
     public static Strategy createStrategy(Activity activity, StrategyType strategyType) {
         switch (strategyType) {
             case NATIVE:
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-                    if (fsHasRegExBug()) {
-                        return new LoopholeStrategy();
-                    }
                     return new DocumentStrategy(activity);
                 }
                 return new FileStrategy();
             case SHIZUKU:
                 return new ShizukuStrategy();
+            case LOOPHOLE:
+                return new LoopholeStrategy();
             default:
                 throw new IllegalArgumentException("未知的策略类型");
         }
